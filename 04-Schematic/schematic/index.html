@@ -328,6 +328,25 @@
   
 
       
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../microcontroller-code/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Microcontroller Code
+
+      </a>
+    </li>
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -553,6 +572,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#manufactured-board-schematic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manufactured-board schematic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#grouped-schematic" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -636,6 +666,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../microcontroller-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microcontroller Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -661,6 +718,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#manufactured-board-schematic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manufactured-board schematic
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#grouped-schematic" class="md-nav__link">
@@ -719,7 +787,10 @@
 
 <h1 id="schematics">Schematics</h1>
 <p>Mohammed Al Rasbi | Team 105 | Interpretation board</p>
-<p>The Nano receives distance data over UART and controls the speaker amplifier and vibration driver. The power section supplies 5 V to the controller and drivers.</p>
+<h2 id="manufactured-board-schematic">Manufactured-board schematic</h2>
+<p>The PIC18F57Q43 Curiosity Nano receives distance data over the J2 UART header and controls the speaker amplifier and vibration motor driver. The input protection and regulator supply the 5 V rail. During bench bring-up, D4 was reported installed in reverse. The verification firmware keeps the D4 output low.</p>
+<p><img alt="Manufactured-board schematic" src="../Manufactured-Schematic.png" /></p>
+<p><a href="../Manufactured-Schematic.pdf">Download the manufactured-board schematic PDF</a> · <a href="../../06-PCB-Design/">See the fabricated PCB and design archive</a></p>
 <h2 id="grouped-schematic">Grouped schematic</h2>
 <p>This one-page layout groups the power supply, Nano controller, data and expansion connectors, audio output, vibration output, and indicators into separate sections. Matching labels connect the sections electrically.</p>
 <p><img alt="Grouped interpretation board schematic" src="../Grouped-Schematic.png" /></p>
