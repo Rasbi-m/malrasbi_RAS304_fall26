@@ -2,32 +2,19 @@
 title: Individual Block Diagram
 ---
 
-## Overview
+# Interpretation Board Block Diagram
 
-**Mohammed Al Rasbi - Interpretation Board**
+The interpretation board takes LiDAR distance readings from the collection board and produces audio and tactile alerts. The LiDAR sweep motor is part of the scanning subsystem.
 
-My board receives LiDAR data from Khun's collection board, interprets obstacle information, and provides speaker and vibration alerts. The vibration motor sits in the grip. The main LiDAR rotation motor belongs to the scanning subsystem.
+![Final interpretation board block diagram](Final-Block-Diagram.svg)
 
-![Interpretation board block diagram](Mohammed-Block-Diagram.png)
+| Block | Contribution to the prototype |
+| --- | --- |
+| Input protection and 5 V regulator | F1 and D1 protect the input path, and U1 feeds a shared regulated rail to the Nano and both drivers. D3 shows that the rail is energized. |
+| J2 interface | J2 pin 1 carries collection-board TX to Nano RC3/RX at 115200 baud, 8N1. Pin 8 shares ground. Pin 2 routes Nano RC2/TX and is reserved by the receive-only integration firmware. Pins 3–7 are unused. |
+| Controller | The Nano validates distance readings and chooses an alert level based on the closest recent valid reading. D2 indicates an active alert. |
+| Audio path | RB0 supplies the tone through the input filter and RB3 enables the PAM8302. The amplifier drives LS1 so the user can hear changes in proximity. |
+| Haptic path | RB1/SCL and RB2/SDA control the DRV2605L over I²C. The driver pulses the grip motor at a faster rate for closer objects. |
+| J4 and test points | The expansion header exposes spare GPIO, power, and ground. Dedicated test pads help isolate power, serial, speaker, and haptic problems during bring-up. |
 
-**Figure 1:** Current interpretation subsystem, matching simplified schematic D-simple.
-
-## Connections and design decisions
-
-| Interface | Connection |
-|---|---|
-| Power | Proposed 9-12 V from Jose through fuse, diode and local 7805 regulator. The Nano and both driver modules use 5 V. |
-| Data input | Khun TX to J2 pin 1, then Nano RC3/RX, pin 8. J2 pin 8 is common GND. |
-| Optional data output | Nano RC2/TX, pin 7, to J3 pin 1. Destination remains unassigned; leave unused unless needed. J3 pin 8 is GND. |
-| Speaker | RB0 PWM through the filter to PAM8302; RB3 controls shutdown. Speaker connects across amplifier outputs. |
-| Vibration | RB1/SCL and RB2/SDA connect to DRV2605L. Configure the driver for the 3 V ERM motor. |
-
-Pins 2-7 on J2 and J3 are unused. All boards need a common ground and compatible UART signal voltage; confirm the collection board's levels before integration.
-
-The controller separates range processing from the higher-current actuators. Audio and vibration offer two nonvisual feedback methods. Local regulation supplies the electronics, while the driver modules power the loads. This revision replaces the original PWM motor-driver proposal with I2C and matches the separate UART input/output headers in the schematic.
-
-## Downloads
-
-- [Editable draw.io diagram](Mohammed-Block-Diagram.drawio)
-- [Diagram image and source ZIP](Mohammed-Block-Diagram.zip)
-- [Detailed schematic](../04-Schematic/schematic.md)
+[Final diagram image and editable source ZIP](Final-Block-Diagram.zip) · [Manufactured schematic](../04-Schematic/schematic.md)

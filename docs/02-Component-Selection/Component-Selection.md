@@ -6,7 +6,22 @@ title: Component Selection
 
 **Mohammed Al Rasbi - Interpretation Board**
 
-Prices and availability below are historical notes from October 21, 2026 (USD, quantity one; tax and shipping excluded), not current purchase quotes.
+## Final major components
+
+| Ref. | Selected component | Design decision |
+| --- | --- | --- |
+| U2 | Microchip DM164150, PIC18F57Q43 Curiosity Nano | The integrated USB programmer supports bench bring-up. UART receives readings while separate pins control sound and haptics. |
+| U3 | Adafruit 2130, PAM8302A amplifier | One compact amplifier channel drives the warning speaker. Its input adjustment helps set the alert level. |
+| LS1 | Same Sky CMS-30204-18L200, 8 Ω, 1 W | The oval wired speaker fits the enclosure concept and replaced the backordered Adafruit choice in the final order list. |
+| U4 | Adafruit 2305, DRV2605L haptic driver | I²C control allows the Nano to set the vibration pattern while the driver powers the motor. |
+| M1 | Adafruit 1201 disc ERM motor | The thin motor suits grip mounting and provides a tactile alert alongside the speaker. |
+| U1 | ST L7805CV, fixed 5 V regulator | The through-hole regulator supplies a shared 5 V rail. Its input headroom and dissipation drive the power-budget limits. |
+
+[Detailed bill of materials](../03-BOM/BOM.md)
+
+## Design alternatives
+
+The following comparisons document the October 21 selection process and use historical prices.
 
 ## Audio amplifier
 
@@ -84,31 +99,24 @@ The PIC18F57Q43 Curiosity Nano provides the controller and programming interface
 
 The selected Adafruit 2305 is the QT revision with onboard I2C pull-ups. The amplifier and haptic module are powered from the local 5 V rail. The motor's nominal 3 V setting is configured in the driver. The speaker power target for the estimated budget is 0.25 W, below its 1 W rating.
 
-## Proposed MCC configuration
+## Final PIC configuration
 
-**Planning configuration only.** An MCC project has not been generated or tested. Match these signals in the PIC18F57Q43 MCC pin manager and verify peripheral pin selection before generating code.
+The XC8 integration project configures the PIC registers in `main.c`. This is the implemented configuration to use when reviewing the settings in MCC Pin Manager.
 
-| Function | PIC port | Nano connector pin | Proposed configuration |
-|---|---|---:|---|
-| UART receive from collection board | RC3 | 8 | UART RX, digital input; proposed 9600 baud, 8 data bits, no parity, 1 stop bit. Agree with Khun. |
-| Optional UART forwarding | RC2 | 7 | UART TX, digital output; same framing. No destination assigned yet. |
-| Haptic clock | RB1 | 10 | I2C SCL, proposed 100 kHz, open-drain configuration. |
-| Haptic data | RB2 | 9 | I2C SDA, bidirectional/open-drain configuration. |
-| Audio output | RB0 | 46 | PWM output; proposed carrier at least 62.5 kHz with audio duty-cycle modulation. |
-| Amplifier enable | RB3 | 47 | Digital output, start low to mute amplifier. |
-| Status LED | RD0 | 20 | Digital output, start low. |
-| Board power | VTG | 51 | External regulated 5 V. |
-| Disable onboard regulator | VOFF | 55 | Grounded in the schematic. |
-| Ground | GND | 15, 24, 33, 42, 52 | Common ground. |
+| Function | PIC pin | Nano header position | Implemented configuration |
+| --- | --- | ---: | --- |
+| Collection UART | RC3 | 8 | Digital UART1 RX via PPS, 115200 baud, 8 data bits, no parity, 1 stop bit |
+| UART return | RC2 | 7 | Routed to J2 pin 2, reserved |
+| Haptic clock | RB1 | 10 | Software I²C SCL with open-drain behavior |
+| Haptic data | RB2 | 9 | Software I²C SDA with open-drain behavior, driver address 0x5A |
+| Audio tone | RB0 | 46 | Digital tone generation with Timer1 timing |
+| Amplifier enable | RB3 | 47 | GPIO output, low at startup |
+| Status LED | RD0 | 20 | GPIO output, on during an alert |
+| Alert LED | RC4 | 11 | GPIO output held low |
+| Bench-test button | RB4 | 6 | SW0 input with pull-up in the bench project |
+| External supply | VTG | 51 | Regulated 5 V |
+| Nano regulator control | VOFF | 55 | Common ground |
 
-Propose a 32 MHz internal system clock and a timer for alert scheduling. Disable analog input mode on digital signal pins. Configure UART, I2C, PWM and GPIO through MCC, checking that each selected peripheral can route to the required pin. The ADC is not required by this design. Leave the board's USB VBUS carrier pin unused.
+The integration build uses the 64 MHz internal oscillator. Timer1 runs from Fosc/4 with a 1:8 prescaler for a 2 MHz timebase. The Nano uses software I²C and generates the audio tone on a digital output.
 
-Initialize the DRV2605L at I2C address 0x5A for the 3 V ERM motor and calibrate it. Receive and validate range packets, choose an alert state, then update audio and vibration. Detect missing or invalid data separately from a clear path; timeout and distance thresholds must be agreed and tested.
-
-[Microchip Nano hardware guide](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/UserGuides/PIC18F57Q43-Curiosity-Nano-HW-UserGuide-DS40002186B.pdf) |
-[DRV2605L pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts) |
-[Estimated power budget](../05-Power-Budget/Power-Budget.md)
-
-## Purchased substitutions - November 2, 2026
-
-The purchased speaker is Same Sky CMS-30204-18L250 (8 ohm, 1 W), replacing backordered Adafruit 3923. The purchased regulator is ST L7805CV, replacing backordered TI LM7805CT/NOPB. These purchased choices supersede the earlier selections above. See the [BOM](../03-BOM/BOM.md).
+[Final XC8 project and bench-code downloads](../resources/index.md)

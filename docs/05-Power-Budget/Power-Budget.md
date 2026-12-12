@@ -6,7 +6,7 @@ title: Power Budget
 
 **Mohammed Al Rasbi - Interpretation Board**
 
-This estimated budget uses the course spreadsheet template and the simplified schematic. It assumes simultaneous sound and vibration. These are planning allowances, not measured currents or guaranteed maximum ratings.
+This estimated budget uses the course spreadsheet template and the manufactured schematic. It assumes simultaneous sound and vibration. These are planning allowances, not measured currents or guaranteed maximum ratings.
 
 ## Estimated 5 V loads
 
@@ -17,6 +17,10 @@ This estimated budget uses the course spreadsheet template and the simplified sc
 | DRV2605L and vibration motor | 100 mA | Combined input allowance; verify startup and selected vibration effects. |
 | **Subtotal** | **250 mA** | Speaker and motor are included in their driver rows, not counted twice. |
 | **Including 25% margin** | **312.5 mA** | 250 x 1.25. |
+
+## How the estimate was used
+
+The final firmware can sound the speaker while a motor pulse is active, so the supply must cover coincident load. The budget converts the intended speaker output power to an estimated 5 V input current, adds the Nano and haptic-driver allowances, and applies a 25% design margin. It compares the resulting 312.5 mA estimate with the regulator allowance and uses the input-to-output voltage drop to estimate dissipation. The upper end of the 9–12 V input range is the more demanding thermal case.
 
 ## Conclusions
 
