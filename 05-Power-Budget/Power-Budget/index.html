@@ -347,6 +347,44 @@
   
 
       
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../hardware-v2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -617,6 +655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-the-estimate-was-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the estimate was used
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -711,6 +760,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -751,6 +854,17 @@
     <span class="md-ellipsis">
       
         Estimated 5 V loads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-estimate-was-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the estimate was used
       
     </span>
   </a>
@@ -827,7 +941,7 @@
 
 <h2 id="overview">Overview</h2>
 <p><strong>Mohammed Al Rasbi - Interpretation Board</strong></p>
-<p>This estimated budget uses the course spreadsheet template and the simplified schematic. It assumes simultaneous sound and vibration. These are planning allowances, not measured currents or guaranteed maximum ratings.</p>
+<p>This estimated budget uses the course spreadsheet template and the manufactured schematic. It assumes simultaneous sound and vibration. These are planning allowances, not measured currents or guaranteed maximum ratings.</p>
 <h2 id="estimated-5-v-loads">Estimated 5 V loads</h2>
 <table>
 <thead>
@@ -865,6 +979,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="how-the-estimate-was-used">How the estimate was used</h2>
+<p>The final firmware can sound the speaker while a motor pulse is active, so the supply must cover coincident load. The budget converts the intended speaker output power to an estimated 5 V input current, adds the Nano and haptic-driver allowances, and applies a 25% design margin. It compares the resulting 312.5 mA estimate with the regulator allowance and uses the input-to-output voltage drop to estimate dissipation. The upper end of the 9–12 V input range is the more demanding thermal case.</p>
 <h2 id="conclusions">Conclusions</h2>
 <p>The 312.5 mA estimate leaves 37.5 mA below the proposed 350 mA continuous regulator design allowance. That allowance depends on adequate heatsinking; it is not a tested regulator limit.</p>
 <p>Adding an estimated 8 mA regulator ground current gives approximately <strong>320.5 mA from the shared input</strong>. At 12 V input, regulator dissipation is approximately <strong>2.28 W</strong>: (12 - 5) x 0.3125 + 12 x 0.008. This conservatively ignores the series diode's voltage drop in the regulator calculation. The diode also produces heat.</p>

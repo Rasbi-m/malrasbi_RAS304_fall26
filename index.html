@@ -345,6 +345,44 @@
   
 
       
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="hardware-v2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -462,21 +500,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#my-contribution" class="md-nav__link">
+  <a href="#design-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        My contribution
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#current-design" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Current design
+        Design documentation
       
     </span>
   </a>
@@ -680,6 +707,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hardware-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -707,21 +788,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#my-contribution" class="md-nav__link">
+  <a href="#design-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        My contribution
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#current-design" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Current design
+        Design documentation
       
     </span>
   </a>
@@ -762,20 +832,18 @@
 
 
 <h1 id="interpretation-board">Interpretation Board</h1>
-<p><strong>Mohammed Al Rasbi | Team 105 | RAS 304</strong></p>
-<p>Our project is a handheld LiDAR device intended to help visually impaired users notice nearby obstacles through sound and vibration. The enclosure is inspired by a portal gun. My interpretation board receives range information from the data-collection board and controls a warning speaker and a small vibration motor in the grip.</p>
-<h2 id="my-contribution">My contribution</h2>
-<p>I am responsible for the interpretation controller, audio output, vibration output, and their local power circuitry. The main motor that rotates the LiDAR belongs to the scanning subsystem.</p>
+<p><strong>Mohammed Al Rasbi · Team 105 · RAS 304</strong></p>
+<p>Team 105 developed a handheld LiDAR prototype to communicate nearby obstacles through sound and vibration. My subsystem receives distance readings from the data-collection board and drives an audible warning and a vibration motor in the grip. Its local circuitry regulates power for the Curiosity Nano and both driver modules.</p>
+<p>The final integration firmware uses three proximity bands. An object within 100 cm starts the alert. As the object moves through the 60 cm and 25 cm thresholds, the tone rises and the vibration pulses come closer together. The speaker and motor were exercised during bench bring-up. The integration firmware built in MPLAB X, and its end-to-end LiDAR behavior remains to be verified on the assembled system.</p>
+<h2 id="design-documentation">Design documentation</h2>
 <ul>
-<li><a href="01-Block-Diagram/Block-Diagram/">Individual block diagram</a></li>
-<li><a href="02-Component-Selection/Component-Selection/">Component selection and proposed MCC configuration</a></li>
-<li><a href="03-BOM/BOM/">Bill of materials</a></li>
-<li><a href="04-Schematic/schematic/">Schematic and project downloads</a></li>
-<li><a href="05-Power-Budget/Power-Budget/">Estimated power budget</a></li>
+<li><a href="01-Block-Diagram/Block-Diagram/">Block diagram and team interface</a></li>
+<li><a href="02-Component-Selection/Component-Selection/">Final component selections and PIC configuration</a></li>
+<li><a href="03-BOM/BOM/">Bill of materials</a> and <a href="05-Power-Budget/Power-Budget/">estimated power budget</a></li>
+<li><a href="04-Schematic/schematic/">Schematics</a> and <a href="06-PCB-Design/">manufactured PCB</a></li>
+<li><a href="microcontroller-code/">Microcontroller code and hardware verification</a></li>
+<li><a href="hardware-v2/">Hardware V2.0</a> and <a href="resources/">project downloads</a></li>
 </ul>
-<h2 id="current-design">Current design</h2>
-<p>The design uses a PIC18F57Q43 Curiosity Nano, PAM8302 speaker amplifier, DRV2605L vibration driver, and a local 5 V regulator. The documentation follows simplified schematic revision E-purchased.</p>
-<p>Current figures are estimates and controller settings are proposed. Hardware testing and an actual MCC project have not been completed. Team UART levels, data format, and available supply current still need confirmation.</p>
 <p><a href="https://ras304-f26-105.github.io/RAS304-F26-105/">Team 105 project website</a></p>
 
 

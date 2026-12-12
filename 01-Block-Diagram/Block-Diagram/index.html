@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#interpretation-board-block-diagram" class="md-skip">
           Skip to content
         </a>
       
@@ -347,6 +347,44 @@
   
 
       
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../hardware-v2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -437,24 +475,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Block Diagram
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -472,56 +494,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#connections-and-design-decisions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connections and design decisions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#downloads" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Downloads
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -689,6 +661,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -706,47 +732,8 @@
   
   
   
+    
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#connections-and-design-decisions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connections and design decisions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#downloads" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Downloads
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
   
 </nav>
                   </div>
@@ -779,52 +766,44 @@
   
 
 
-  <h1>Block Diagram</h1>
-
-<h2 id="overview">Overview</h2>
-<p><strong>Mohammed Al Rasbi - Interpretation Board</strong></p>
-<p>My board receives LiDAR data from Khun's collection board, interprets obstacle information, and provides speaker and vibration alerts. The vibration motor sits in the grip. The main LiDAR rotation motor belongs to the scanning subsystem.</p>
-<p><img alt="Interpretation board block diagram" src="../Mohammed-Block-Diagram.png" /></p>
-<p><strong>Figure 1:</strong> Current interpretation subsystem, matching simplified schematic D-simple.</p>
-<h2 id="connections-and-design-decisions">Connections and design decisions</h2>
+<h1 id="interpretation-board-block-diagram">Interpretation Board Block Diagram</h1>
+<p>The interpretation board takes LiDAR distance readings from the collection board and produces audio and tactile alerts. The LiDAR sweep motor is part of the scanning subsystem.</p>
+<p><img alt="Final interpretation board block diagram" src="../Final-Block-Diagram.svg" /></p>
 <table>
 <thead>
 <tr>
-<th>Interface</th>
-<th>Connection</th>
+<th>Block</th>
+<th>Contribution to the prototype</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Power</td>
-<td>Proposed 9-12 V from Jose through fuse, diode and local 7805 regulator. The Nano and both driver modules use 5 V.</td>
+<td>Input protection and 5 V regulator</td>
+<td>F1 and D1 protect the input path, and U1 feeds a shared regulated rail to the Nano and both drivers. D3 shows that the rail is energized.</td>
 </tr>
 <tr>
-<td>Data input</td>
-<td>Khun TX to J2 pin 1, then Nano RC3/RX, pin 8. J2 pin 8 is common GND.</td>
+<td>J2 interface</td>
+<td>J2 pin 1 carries collection-board TX to Nano RC3/RX at 115200 baud, 8N1. Pin 8 shares ground. Pin 2 routes Nano RC2/TX and is reserved by the receive-only integration firmware. Pins 3–7 are unused.</td>
 </tr>
 <tr>
-<td>Optional data output</td>
-<td>Nano RC2/TX, pin 7, to J3 pin 1. Destination remains unassigned; leave unused unless needed. J3 pin 8 is GND.</td>
+<td>Controller</td>
+<td>The Nano validates distance readings and chooses an alert level based on the closest recent valid reading. D2 indicates an active alert.</td>
 </tr>
 <tr>
-<td>Speaker</td>
-<td>RB0 PWM through the filter to PAM8302; RB3 controls shutdown. Speaker connects across amplifier outputs.</td>
+<td>Audio path</td>
+<td>RB0 supplies the tone through the input filter and RB3 enables the PAM8302. The amplifier drives LS1 so the user can hear changes in proximity.</td>
 </tr>
 <tr>
-<td>Vibration</td>
-<td>RB1/SCL and RB2/SDA connect to DRV2605L. Configure the driver for the 3 V ERM motor.</td>
+<td>Haptic path</td>
+<td>RB1/SCL and RB2/SDA control the DRV2605L over I²C. The driver pulses the grip motor at a faster rate for closer objects.</td>
+</tr>
+<tr>
+<td>J4 and test points</td>
+<td>The expansion header exposes spare GPIO, power, and ground. Dedicated test pads help isolate power, serial, speaker, and haptic problems during bring-up.</td>
 </tr>
 </tbody>
 </table>
-<p>Pins 2-7 on J2 and J3 are unused. All boards need a common ground and compatible UART signal voltage; confirm the collection board's levels before integration.</p>
-<p>The controller separates range processing from the higher-current actuators. Audio and vibration offer two nonvisual feedback methods. Local regulation supplies the electronics, while the driver modules power the loads. This revision replaces the original PWM motor-driver proposal with I2C and matches the separate UART input/output headers in the schematic.</p>
-<h2 id="downloads">Downloads</h2>
-<ul>
-<li><a href="../Mohammed-Block-Diagram.drawio">Editable draw.io diagram</a></li>
-<li><a href="../Mohammed-Block-Diagram.zip">Diagram image and source ZIP</a></li>
-<li><a href="../../04-Schematic/schematic/">Detailed schematic</a></li>
-</ul>
+<p><a href="../Final-Block-Diagram.zip">Final diagram image and editable source ZIP</a> · <a href="../../04-Schematic/schematic/">Manufactured schematic</a></p>
 
 
 

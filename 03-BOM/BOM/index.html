@@ -347,6 +347,44 @@
   
 
       
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../hardware-v2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -494,6 +532,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bill of Materials
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -510,6 +566,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#procurement-and-assembly-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procurement and assembly notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -623,6 +709,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -642,6 +782,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#procurement-and-assembly-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procurement and assembly notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -676,7 +835,7 @@
 
 <h1 id="interpretation-board">Interpretation Board</h1>
 <p>Mohammed Al Rasbi | RAS 304 | Team 105 | 20 November 2026</p>
-<p>Quantities are for one board. U2 (DM164150) is already owned. The test points are part of the PCB.</p>
+<p>Quantities are for one board. U2 is already owned, and the test points are part of the PCB. The table records the selected parts and suppliers. The notes below record known procurement and assembly variations.</p>
 <table>
 <thead>
 <tr>
@@ -688,6 +847,13 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>U2</td>
+<td>PIC18F57Q43 Curiosity Nano (owned)</td>
+<td>DM164150</td>
+<td>—</td>
+<td style="text-align: right;">1</td>
+</tr>
 <tr>
 <td>U3</td>
 <td>PAM8302 audio amplifier module</td>
@@ -796,8 +962,8 @@
 <tr>
 <td>C2</td>
 <td>47 uF, 25 V, 20% capacitor</td>
-<td>EEU-FR1E470B</td>
-<td><a href="https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1E470B/2504098">P15360CT-ND</a></td>
+<td>EEU-FM1E470B</td>
+<td><a href="https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FM1E470B/2689845">10-EEU-FM1E470BCT-ND</a></td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
@@ -810,8 +976,8 @@
 <tr>
 <td>C4</td>
 <td>100 uF, 25 V, 20% capacitor</td>
-<td>EEU-FR1E101B</td>
-<td><a href="https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1E101B/2504119">P15348CT-ND</a></td>
+<td>ECA-1EHG101B (alternate)</td>
+<td><a href="https://www.digikey.com/en/products/result?keywords=P19516CT-ND">P19516CT-ND</a></td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
@@ -851,7 +1017,11 @@
 </tr>
 </tbody>
 </table>
-<p><a href="../../06-PCB-Design/DigiKey-Order-List.csv">Download order list (CSV)</a>.</p>
+<h2 id="procurement-and-assembly-notes">Procurement and assembly notes</h2>
+<p>The 100 µF C4 listed on the purchase request was backordered. Panasonic ECA-1EHG101B (DigiKey P19516CT-ND) was identified as an available 100 µF, 25 V radial alternative at the time. A 100 µF, 50 V capacitor was also available for the bench assembly. The installed C4 part number remains to be confirmed. The assembled front photo shows a leaded ceramic at C1 in place of the listed 0805 package. D4 was reported installed in reverse during bring-up and is held low by the firmware.</p>
+<p><a href="../Final-BOM-ASU-Template.pdf">Download the completed ASU purchase template</a></p>
+<p>The dated template records the original purchase request. The table above records the later C4 alternate and includes the owned Nano.</p>
+<p><a href="../../06-PCB-Design/DigiKey-Order-List.csv">Download the November 20 order list (CSV)</a>.</p>
 <p><a href="../../06-PCB-Design/">PCB design and fit sheet</a>.</p>
 
 
