@@ -2,7 +2,13 @@
 
 Mohammed Al Rasbi | Team 105 | Interpretation board
 
-The Nano receives distance data over UART and controls the speaker amplifier and vibration driver. The power section supplies 5 V to the controller and drivers.
+## Manufactured-board schematic
+
+The PIC18F57Q43 Curiosity Nano receives distance data over the J2 UART header and controls the speaker amplifier and vibration motor driver. The input protection and regulator supply the 5 V rail. During bench bring-up, D4 was reported installed in reverse. The verification firmware keeps the D4 output low.
+
+![Manufactured-board schematic](Manufactured-Schematic.png)
+
+[Download the manufactured-board schematic PDF](Manufactured-Schematic.pdf) · [See the fabricated PCB and design archive](../06-PCB-Design/index.md)
 
 ## Grouped schematic
 
